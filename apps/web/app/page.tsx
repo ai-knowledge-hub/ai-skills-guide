@@ -15,7 +15,7 @@ export default async function HomePage() {
     agents: new Map(agentsRegistry.skills.map(entry => [entry.id, entry])),
     plugins: new Map(pluginsRegistry.skills.map(entry => [entry.id, entry]))
   };
-  const guides = companionGuides.map(guide => ({
+  const guides = companionGuides.filter(guide => guide.showOnHome !== false).map(guide => ({
     ...guide,
     resources: guide.resources.flatMap(resource => {
       const entry = entries[resource.module].get(resource.id);
@@ -39,6 +39,7 @@ export default async function HomePage() {
           <p className="eyebrow">Skills · The open-source catalogue</p>
           <h1>Skills for<br />practical AI work.</h1>
           <p>{brand.descriptor} Inspect the source, adapt a resource or configure it for your own work. Check its requirements and evidence before you use it.</p>
+          <p className="family-context">For research and explanations, read the <a href={familySites.publication.url}>Publication</a>. For engineering guides and worked examples, explore <a href={familySites.harness.url}>Harness</a>.</p>
           <div className="actions">
             <Link href="/skills" className="button">Explore skills</Link>
           </div>

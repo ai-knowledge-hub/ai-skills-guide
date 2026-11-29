@@ -30,7 +30,7 @@ test("companion matching fences release-specific examples and keeps module names
   const registry = await loadRegistry("plugins");
   const entry = registry.skills.find(entry => entry.id === "engineering/code-maintenance-plugin")!;
   const before = structuredClone(entry);
-  expect(relatedGuidesForResource("plugins", entry.id, "0.2.0").map(companionGuideUrl)).toEqual([harnessUrl]);
+  expect(relatedGuidesForResource("plugins", entry.id, "0.2.0").map(companionGuideUrl)).toEqual([harnessUrl, "https://ai-knowledge-hub.org/library/agent-maintenance-security-harness/"]);
   expect(relatedGuidesForResource("plugins", entry.id, "0.3.0")).toEqual([]);
   expect(relatedGuidesForResource("skills", entry.id, "0.2.0")).toEqual([]);
   expect(entry).toEqual(before);

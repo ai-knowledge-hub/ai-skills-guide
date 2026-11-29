@@ -3,7 +3,7 @@
 Local preview only, based on origin/main at 6fa21df. No push or deployment.
 Worktree: `/private/tmp/skills-publication-preview-2026-11-29`.
 Branch: `codex/publication-connections-preview`.
-Preview: http://127.0.0.1:4345/ while the local server is running.
+Local preview: loopback interface, port 4345, while the local server is running.
 
 ## Changes
 
